@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile App – Main Page</title>
+<meta name="claude:search" content="Mobile app main page mockup with a top app bar, a dashes (hamburger) menu at the top left that opens a side drawer, and two tabs that switch content. Looks like a standard Android-style app home screen.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f5f7;--surface:#fff;--text:#1b1f24;--muted:#6b7280;--accent:#1f6feb;--line:#e3e6ea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1216;--surface:#181c22;--text:#eceff3;--muted:#9aa3af;--accent:#5b9dff;--line:#2a3039;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1216;--surface:#181c22;--text:#eceff3;--muted:#9aa3af;--accent:#5b9dff;--line:#2a3039;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{max-width:430px;height:100%;margin:0 auto;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+header{background:var(--surface);display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.menu{width:40px;height:40px;border:0;background:none;border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.menu span{display:block;width:22px;height:2.5px;background:var(--text);border-radius:2px}
+h1{font-size:18px;margin:0;font-weight:600}
+.tabs{display:flex;background:var(--surface);border-bottom:1px solid var(--line)}
+.tab{flex:1;padding:14px 0;text-align:center;border:0;background:none;color:var(--muted);font-size:15px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+main{flex:1;overflow:auto;padding:16px}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:76%;background:var(--surface);transform:translateX(-100%);transition:transform .2s;z-index:6;padding:calc(env(safe-area-inset-top,0px) + 20px) 0}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.drawer h2{margin:0 20px 16px;font-size:18px}
+.drawer a{display:block;padding:14px 20px;color:var(--text);text-decoration:none;font-size:15px}
+.drawer a:hover{background:var(--bg)}
+.fmc{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 12px}
+.fmc-name{font-size:17px;font-weight:600}
+.plus{width:26px;height:26px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.plus.on{transform:rotate(45deg)}
+.boxes{display:none;margin-top:4px}
+.boxes.show{display:flex;gap:3px;align-items:stretch}
+.boxes input:nth-of-type(1){border-radius:10px 0 0 10px}
+.boxes input:nth-of-type(2){margin-left:-4px;border-radius:0 10px 10px 0}
+.boxes input,.boxes select{min-width:0;padding:3px 8px;line-height:1.25;height:auto;font-size:14px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:10px;font-family:inherit}
+.boxes select{flex:1}
+.boxes input:disabled{opacity:1;color:var(--text);-webkit-text-fill-color:var(--text);background:var(--bg)}
+.boxes input{flex:none;-moz-appearance:textfield;appearance:textfield}
+.boxes input::-webkit-outer-spin-button,.boxes input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.boxes input:focus,.boxes select:focus{outline:2px solid var(--accent);outline-offset:0}
+.setup{display:none;flex:1;overflow:auto;padding:16px}
+.app.setup-on .tabs,.app.setup-on main{display:none}
+.app.setup-on .setup{display:block}
+.folders{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.folder{background:none;border:0;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:var(--text);font-family:inherit;font-size:13px;text-align:center}
+.sub{display:none;flex:1;overflow:auto;padding:16px}
+.app.prod-on .tabs,.app.prod-on main,.app.prod-on #setupPage{display:none}
+.app.prod-on .sub{display:block}
+.back{display:none;width:40px;height:40px;border:0;background:none;color:var(--text);font-size:22px;align-items:center;justify-content:center;cursor:pointer;border-radius:10px;margin-left:-6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:11px 16px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+.addrow{display:none;gap:8px;margin-top:12px}
+.addrow.show{display:flex}
+.addrow input{flex:1;min-width:0;padding:8px;font-size:14px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:10px;font-family:inherit}
+.status{color:var(--muted);font-size:13px;margin:10px 0 0}
+.minus{background:#e5484d}
+.velo{margin-top:12px}
+.bl{padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.vbtn{margin-left:8px;padding:2px 10px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-size:12px;font-family:inherit;cursor:pointer}
+.payrow{display:flex;gap:8px;justify-content:center;align-items:center;margin:10px 0}
+.payrow input{width:130px;padding:6px 8px;font-size:14px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:10px;font-family:inherit;-moz-appearance:textfield;appearance:textfield}
+#paidAmt::-webkit-outer-spin-button,#paidAmt::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.outlet{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.outlet input{width:110px;padding:3px 8px;line-height:1.25;font-size:14px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:10px;font-family:inherit}
+.oname{font-size:14px;font-weight:600}
+.app.out-on .tabs,.app.out-on main,.app.out-on #setupPage,.app.out-on #productPage{display:none}
+.app.out-on #outletPage{display:block}
+.app.prod-on #outletPage{display:none}
+.bt{width:100%;border-collapse:collapse;margin-top:12px;background:var(--surface);border:1px solid var(--line);font-size:14px}
+.bt th,.bt td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.bt th{color:var(--muted);font-weight:600}
+.rt{width:72px;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font-size:13px;font-family:inherit;-moz-appearance:textfield;appearance:textfield}
+.rt::-webkit-outer-spin-button,.rt::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.bt td:first-child,.bt th:first-child{width:44px}
+.pv-title{margin:4px 0 2px;text-align:center;font-size:20px;font-weight:700;letter-spacing:.5px}
+.pv-sub{margin:2px 0;text-align:center;font-size:14px;color:var(--muted)}
+@page{size:58mm auto;margin:0}
+.paper{width:58mm;max-width:100%;margin:0 auto;background:#fff;color:#000;padding:8px 6px;border:1px dashed var(--line)}
+.paper .pv-title{color:#000}
+.paper .pv-sub{color:#333}
+.paper .pv-thanks{border-top:1px dashed #000;padding-top:4px;margin-top:6px}
+.paper pre{margin:6px 0 0;font:10.5px/1.35 ui-monospace,Menlo,Consolas,monospace;color:#000;white-space:pre;overflow:hidden}
+@media print{body *{visibility:hidden}.paper,.paper *{visibility:visible}.paper{position:absolute;left:0;top:0;width:58mm;border:0}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <button class="menu" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="back" id="backBtn" aria-label="Back">&#8592;</button>
+    <h1 id="title">My App</h1>
+  </header>
+  <nav class="tabs">
+    <button class="tab active" data-t="0">Sale</button>
+    <button class="tab" data-t="1">Print Preview</button>
+    <button class="tab" data-t="2">History</button>
+  </nav>
+  <main>
+    <section class="panel active" id="p0">
+      <div class="outlet"><input type="text" id="outletId" placeholder="Outlet ID" aria-label="Outlet ID"><span class="oname" id="outletName"></span></div>
+      <div class="fmc">
+        <span class="fmc-name">FMC</span>
+        <button class="plus" id="plusBtn" aria-label="Add">+</button>
+        <button class="plus minus" id="minusBtn" aria-label="Remove">&minus;</button>
+      </div>
+      <div id="rows"></div>
+      <div class="boxes" id="boxes">
+        <select id="brandSel" aria-label="Brand"><option value="">Select SKU's</option></select>
+        <input type="number" inputmode="numeric" placeholder="Outer" aria-label="Outer">
+        <input type="number" inputmode="numeric" placeholder="Packs" aria-label="Packs">
+        <input type="number" inputmode="decimal" placeholder="Amount" aria-label="Amount" disabled>
+      </div>
+      <div class="fmc velo">
+        <span class="fmc-name">VELO</span>
+        <button class="plus" id="plusV" aria-label="Add">+</button>
+        <button class="plus minus" id="minusV" aria-label="Remove">&minus;</button>
+      </div>
+      <div id="rowsV"></div>
+    </section>
+    <section class="panel" id="p1">
+      <div class="paper" id="paper">
+        <h2 class="pv-title">ZEESHAN TRADER'S</h2>
+        <p class="pv-sub">Jhang Road Adda Pensra</p>
+        <p class="pv-sub">041-2557063</p>
+        <pre id="rhead"></pre>
+        <pre id="receipt"></pre>
+        <p class="pv-sub pv-thanks">Thanks for purchasing</p>
+      </div>
+      <p class="status" id="pstatus" style="text-align:center"></p>
+      <div class="payrow"><button class="btn" id="saveBtn">Save</button><input type="number" id="paidAmt" placeholder="Paid amount" aria-label="Paid amount"></div>
+      <div style="text-align:center"><button class="btn" id="paidBtn">Paid &amp; Print</button> <button class="btn" id="pendBtn">Pending &amp; Print</button></div>
+    </section>
+    <section class="panel" id="p2">
+      <div class="card"><strong>Paid Bills</strong><p id="paidList">No paid bills yet.</p></div>
+      <div class="card"><strong>Pending Bills</strong><p id="pendList">No pending bills yet.</p></div>
+      <div class="card"><strong>Total Sale (Brand wise)</strong><div id="totList">No sale yet.</div></div>
+      
+    </section>
+  </main>
+  <section class="setup" id="setupPage">
+    <div class="folders">
+      <button class="folder" id="fProduct">
+        <svg viewBox="0 0 64 52" width="64" height="52" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h14l6 6h28a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#f5b82e"/><path d="M4 18h56v22a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#ffd25e"/></svg>
+        <span>Product List</span>
+      </button>
+      <button class="folder" id="fOutlet">
+        <svg viewBox="0 0 64 52" width="64" height="52" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h14l6 6h28a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#f5b82e"/><path d="M4 18h56v22a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#ffd25e"/></svg>
+        <span>Outlet List</span>
+      </button>
+    </div>
+  </section>
+  <section class="sub" id="productPage">
+    <div class="actions">
+      <button class="btn" id="uploadBtn">Upload File</button>
+      <button class="btn" id="addBrandBtn">Add New Brand</button>
+    </div>
+    <input type="file" id="fileIn" accept=".xlsx,.xls,.csv" hidden>
+    <div class="addrow" id="addRow">
+      <input type="text" id="newBrand" placeholder="Brand name" aria-label="Brand name">
+      <input type="number" id="newRate" placeholder="Rate" aria-label="Rate">
+      <button class="btn" id="saveBrand">Save</button>
+    </div>
+    <p class="status" id="status"></p>
+    <table class="bt" id="brandTable"></table>
+  </section>
+  <section class="sub" id="outletPage">
+    <div class="actions">
+      <button class="btn" id="oUpload">Upload File</button>
+      <button class="btn" id="oAdd">Add New Outlet</button>
+    </div>
+    <input type="file" id="oFile" accept=".xlsx,.xls,.csv" hidden>
+    <div class="addrow" id="oAddRow">
+      <input type="text" id="oNewId" placeholder="Outlet ID" aria-label="Outlet ID">
+      <input type="text" id="oNewName" placeholder="Outlet name" aria-label="Outlet name">
+      <button class="btn" id="oSave">Save</button>
+    </div>
+    <p class="status" id="oStatus"></p>
+    <table class="bt" id="outletTable"></table>
+  </section>
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer">
+    <h2>Menu</h2>
+    <a href="#" id="goHome">Home</a>
+    <a href="#" id="goSetup">Setup</a>
+  </aside>
+</div>
+<script>
+var app=document.getElementById('app');
+document.getElementById('menuBtn').onclick=function(){app.classList.add('open')};
+document.getElementById('scrim').onclick=function(){app.classList.remove('open')};
+document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
+  document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active')});
+  b.classList.add('active');document.getElementById('p'+b.dataset.t).classList.add('active');
+}});
+function wireRow(row){row.querySelectorAll('input').forEach(function(i){var f=function(){i.style.width=Math.max(6,(i.value||i.placeholder).length+3)+'ch'};i.addEventListener('input',f);f()});autoAmt(row)}
+function addRow(r){var t=document.getElementById('boxes');var c=t.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});c.querySelectorAll('input').forEach(function(x){x.value=''});fillSel(c.querySelector('select'),r.id==='rowsV'?'VELO':'FMC');c.classList.add('show');wireRow(c);r.appendChild(c);syncSelects()}
+function removeEmpty(r){var k=r.children;for(var i=k.length-1;i>=0;i--){var b=k[i];var empty=!b.querySelector('select').value&&Array.prototype.every.call(b.querySelectorAll('input'),function(x){return !x.value});if(empty){r.removeChild(b);return}}}
+document.getElementById('plusBtn').onclick=function(){addRow(document.getElementById('rows'))};
+document.getElementById('plusV').onclick=function(){addRow(document.getElementById('rowsV'))};
+document.getElementById('minusBtn').onclick=function(){removeEmpty(document.getElementById('rows'))};
+document.getElementById('minusV').onclick=function(){removeEmpty(document.getElementById('rowsV'))};
+var PRODUCT_LIST=[];try{PRODUCT_LIST=JSON.parse(localStorage.getItem('brands')||'[]')}catch(e){PRODUCT_LIST=[]}; /* Product List yahan se aata hai */
+PRODUCT_LIST.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;document.getElementById('brandSel').appendChild(o)});
+document.querySelectorAll('.boxes input').forEach(function(i){var f=function(){i.style.width=Math.max(6,(i.value||i.placeholder).length+3)+'ch'};i.addEventListener('input',f);f()});
+function showSetup(on){app.classList.toggle('setup-on',on);app.classList.remove('prod-on');app.classList.remove('out-on');document.getElementById('title').textContent=on?'Setup':'My App';document.getElementById('backBtn').style.display='none';app.classList.remove('open')}
+document.getElementById('goSetup').onclick=function(e){e.preventDefault();showSetup(true)};
+document.getElementById('goHome').onclick=function(e){e.preventDefault();showSetup(false)};
+function $(id){return document.getElementById(id)}
+function addBrands(arr){var n=0;arr.forEach(function(v){v=String(v==null?'':v).trim();if(v&&PRODUCT_LIST.indexOf(v)<0){PRODUCT_LIST.push(v);n++}});saveBrands();renderBrands();refreshSelects();syncSelects();return n}
+$('fProduct').onclick=function(){app.classList.add('prod-on');$('title').textContent='Product List';$('backBtn').style.display='flex'};
+$('backBtn').onclick=function(){showSetup(true)};
+$('uploadBtn').onclick=function(){$('fileIn').click()};
+$('addBrandBtn').onclick=function(){$('addRow').classList.toggle('show');$('newBrand').focus()};
+$('saveBrand').onclick=function(){var nm0=$('newBrand').value.trim(),n=addBrands([nm0]);if(n&&$('newRate').value!==''){RATES[nm0]=parseFloat($('newRate').value)||0;saveBrands();renderBrands()}$('status').textContent=n?'Brand added.':'Brand already exists or empty.';$('newBrand').value='';$('newRate').value=''};
+$('fileIn').onchange=function(){var f=this.files[0];if(!f)return;var inp=this;var r=new FileReader();r.onload=function(e){try{var wb=XLSX.read(e.target.result,{type:'array'});var rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1});var names=[],nc={},nr={};var nm=function(c){c=String(c==null?'':c).trim();return /velo/i.test(c)?'VELO':/fmc/i.test(c)?'FMC':c.toUpperCase()};wb.SheetNames.forEach(function(sn){var rs=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1});var idx=1,ci=-1,cur=/fmc|velo/i.test(sn)?nm(sn):'';for(var k=0;k<Math.min(rs.length,10)&&ci<0;k++){(rs[k]||[]).forEach(function(c,i){if(ci<0&&/categor|^\s*cat\s*$|group|type/i.test(String(c)))ci=i})}rs.forEach(function(x){var v=String(x[idx]==null?'':x[idx]).trim();if(!v||/^(brands?|brand name|name|sku['’]?s?)$/i.test(v)||/^total/i.test(v))return;if(/^(fmc|velo)$/i.test(v)){cur=nm(v);return}var c=ci>=0?nm(x[ci]):'';if(c!=='FMC'&&c!=='VELO'){var f='';for(var j=0;j<x.length;j++){if(j!==idx&&/fmc|velo/i.test(String(x[j]))){f=nm(x[j]);break}}if(f)c=f}if(!c)c=cur;if(!c)c=/velo/i.test(v)?'VELO':'';names.push(v);nc[v]=c;nr[v]=parseFloat(String(x[3]==null?'':x[3]).replace(/[^0-9.]/g,''))||0})});if(names.length){PRODUCT_LIST.length=0;CATS=nc;RATES=nr}var added=addBrands(names),vc=PRODUCT_LIST.filter(function(n){return CATS[n]==='VELO'}).length;$('status').textContent=added+' brands added (FMC: '+(PRODUCT_LIST.length-vc)+', VELO: '+vc+', Rates: '+PRODUCT_LIST.filter(function(n){return RATES[n]>0}).length+').'}catch(err){$('status').textContent='File could not be read.'}inp.value=''};r.readAsArrayBuffer(f)};
+var CATS={};try{CATS=JSON.parse(localStorage.getItem('cats')||'{}')}catch(e){CATS={}}
+PRODUCT_LIST=PRODUCT_LIST.filter(function(n){return !/^\s*sku['’]?s?\s*$/i.test(n)});
+var RATES={};try{RATES=JSON.parse(localStorage.getItem('rates')||'{}')}catch(e){RATES={}}
+function saveBrands(){try{localStorage.setItem('brands',JSON.stringify(PRODUCT_LIST));localStorage.setItem('cats',JSON.stringify(CATS));localStorage.setItem('rates',JSON.stringify(RATES))}catch(e){}}
+function syncSelects(){[['rows','FMC'],['rowsV','VELO']].forEach(function(g){var ss=Array.prototype.slice.call($(g[0]).querySelectorAll('select'));ss.forEach(function(s){var ex={};ss.forEach(function(o){if(o!==s&&o.value)ex[o.value]=1});var v=s.value;fillSel(s,g[1],ex);s.value=v})})}
+function totalPacks(row){var n=row.querySelectorAll('input');return (Number(n[0].value)||0)*(row.parentNode&&row.parentNode.id==='rowsV'?5:10)+(Number(n[1].value)||0)}
+function recalcAll(){document.querySelectorAll('#rows .boxes,#rowsV .boxes').forEach(function(row){var s=row.querySelector('select'),n=row.querySelectorAll('input'),r=RATES[s.value],tp=totalPacks(row);if(r&&tp>0){n[2].value=(tp*r).toFixed(2);n[2].dispatchEvent(new Event('input'))}})}
+function autoAmt(row){var s=row.querySelector('select'),n=row.querySelectorAll('input'),calc=function(){var r=RATES[s.value],tp=totalPacks(row);if(r&&tp>0){n[2].value=(tp*r).toFixed(2);n[2].placeholder='Amount'}else{n[2].value='';n[2].placeholder=(tp>0&&s.value)?'No rate':'Amount'}n[2].dispatchEvent(new Event('input'))};n[0].addEventListener('input',calc);n[1].addEventListener('input',calc);s.addEventListener('change',calc);s.addEventListener('change',syncSelects)}
+function fillSel(sel,cat,ex){sel.length=1;PRODUCT_LIST.forEach(function(n){var c=CATS[n]||'';if(ex&&ex[n])return;if((cat==='VELO')===(c==='VELO')){var o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)}})}
+function refreshSelects(){[['rows','FMC'],['rowsV','VELO']].forEach(function(g){Array.prototype.forEach.call($(g[0]).querySelectorAll('select'),function(s){var v=s.value;fillSel(s,g[1]);s.value=v})})}
+function renderBrands(){var t=$('brandTable');t.innerHTML='<tr><th>Sr</th><th>Brand</th><th>Category</th><th>Rate</th></tr>';PRODUCT_LIST.forEach(function(b,i){var r=t.insertRow();r.insertCell().textContent=i+1;r.insertCell().textContent=b;r.insertCell().textContent=CATS[b]||'';var rc=r.insertCell(),ri=document.createElement('input');ri.type='number';ri.className='rt';ri.value=RATES[b]||'';ri.onchange=function(){RATES[b]=parseFloat(ri.value)||0;saveBrands();recalcAll()};rc.appendChild(ri)})}
+renderBrands();
+var COLS=32;
+function pad(s,n,r){s=String(s);if(s.length>n)s=s.slice(0,n);var sp=' '.repeat(n-s.length);return r?sp+s:s+sp}
+function ctr(s){return ' '.repeat(Math.max(0,Math.floor((COLS-s.length)/2)))+s}
+function itemLinesLive(){var out=[],tot=0,to=0,tpk=0;[['FMC','rows',10],['VELO','rowsV',5]].forEach(function(g){var ls=[],gt=0;Array.prototype.forEach.call($(g[1]).children,function(r){var b=r.querySelector('select').value,n=r.querySelectorAll('input'),t=(Number(n[0].value)||0)*g[2]+(Number(n[1].value)||0),a=n[2].value;if(b&&t>0){ls.push(pad(b,16)+pad(Math.floor(t/g[2])+'.'+(t%g[2]),6,1)+pad(a,10,1));tot+=Number(a)||0;gt+=t}});if(ls.length){out=out.concat(ls);to+=Math.floor(gt/g[2]);tpk+=gt%g[2]}});if(out.length){out.unshift('\x01'+pad('SKU',16)+pad('Qty',6,1)+pad('Amount',10,1)+'\x02');out.push('-'.repeat(COLS),'\x01'+pad('Total',16)+pad(to+'.'+tpk,6,1)+pad(tot.toFixed(2),10,1)+'\x02')}LASTTOT=tot;return out}
+function billNo(){try{return localStorage.getItem('billNo')||'1'}catch(e){return '1'}}
+function bumpBill(){try{localStorage.setItem('billNo',String(Number(billNo())+1))}catch(e){}}
+function headLinesLive(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')},h=d.getHours()%12||12;return (shopName()?['\x01'+('Shop: '+shopName()).slice(0,COLS)+'\x02']:[]).concat(['Bill No: '+billNo(),'Date: '+p(d.getDate())+'-'+p(d.getMonth()+1)+'-'+d.getFullYear()+'  Time: '+p(h)+':'+p(d.getMinutes())+' '+(d.getHours()>=12?'PM':'AM'),'-'.repeat(COLS)])}
+function renderReceipt(){$('rhead').innerHTML=headLines().join('\n').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\x01/g,'<b>').replace(/\x02/g,'</b>');$('receipt').innerHTML=itemLines().join('\n').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\x01/g,'<b>').replace(/\x02/g,'</b>')}
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.t!=='1'&&VIEWB){VIEWB=null;$('paidAmt').value=''}renderReceipt()})});
+var SVCS=['000018f0-0000-1000-8000-00805f9b34fb','e7810a71-73ae-499d-8c15-faa9aef0c3f2','49535343-fe7d-4ae5-8fa9-9fafd205e455','0000ff00-0000-1000-8000-00805f9b34fb','0000fee7-0000-1000-8000-00805f9b34fb'];
+var btDev=null,btChar=null;
+async function getPrinter(){if(btChar&&btDev&&btDev.gatt.connected)return btChar;var dev=null,saved=null;try{saved=localStorage.getItem('printerId')}catch(e){}
+if(saved&&navigator.bluetooth.getDevices){try{var l=await navigator.bluetooth.getDevices();dev=l.find(function(d){return d.id===saved})||null}catch(e){}}
+if(!dev){dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:SVCS});try{localStorage.setItem('printerId',dev.id)}catch(e){}}
+var srv=await dev.gatt.connect();var ss=await srv.getPrimaryServices();
+for(var i=0;i<ss.length;i++){var cs=await ss[i].getCharacteristics();for(var j=0;j<cs.length;j++){if(cs[j].properties.write||cs[j].properties.writeWithoutResponse){btDev=dev;btChar=cs[j];return btChar}}}
+throw new Error('no write characteristic')}
+async function doPrint(){renderReceipt();var st=$('pstatus');if(!navigator.bluetooth&&!window.nativePrintBytes){window.print();return true}
+try{st.textContent='Printing...';var ch=window.nativePrintBytes?null:await getPrinter();var head=[ctr("ZEESHAN TRADER'S"),ctr('Jhang Road Adda Pensra'),ctr('041-2557063')].concat(headLines(),itemLines(),['-'.repeat(COLS),ctr('Thanks for purchasing')]).join('\n')+'\n';
+var bytes=[0x1B,0x40];for(var q=0;q<head.length;q++){var cc=head.charCodeAt(q);if(cc===1)bytes.push(0x1B,0x45,1);else if(cc===2)bytes.push(0x1B,0x45,0);else if(cc===10||(cc>=32&&cc<=126))bytes.push(cc);else bytes.push(63)}bytes.push(0x1B,0x64,3);var all=new Uint8Array(bytes);
+if(window.nativePrintBytes){await window.nativePrintBytes(all)}else{for(var o=0;o<all.length;o+=100){var c=all.slice(o,o+100);if(ch.writeValueWithoutResponse)await ch.writeValueWithoutResponse(c);else await ch.writeValue(c);await new Promise(function(r){setTimeout(r,30)})}}
+st.textContent='Print ho gaya.';return true}catch(err){btChar=null;st.textContent='Printer connect nahi hua.';return false}}
+var LASTTOT=0,BILLS=[];try{BILLS=JSON.parse(localStorage.getItem('bills')||'[]')}catch(e){BILLS=[]}
+function saveBills(){try{localStorage.setItem('bills',JSON.stringify(BILLS))}catch(e){}}
+function renderHistory(){['paid','pending'].forEach(function(k){var el=$(k==='paid'?'paidList':'pendList'),L=BILLS.filter(function(b){return b.st===k});el.textContent='';if(!L.length){el.textContent=k==='paid'?'No paid bills yet.':'No pending bills yet.';return}L.slice().reverse().forEach(function(b){var d=document.createElement('div');d.className='bl';d.textContent='#'+b.no+'  '+b.date+'  '+b.shop+'  '+b.amt+(k==='pending'?'  (paid '+(Number(b.paid)||0).toFixed(2)+')':'');var vb=document.createElement('button');vb.className='vbtn';vb.textContent='View';vb.onclick=function(){viewBill(b.no)};d.appendChild(vb);el.appendChild(d)})});var agg={},ga=0;BILLS.forEach(function(b){(b.items||[]).forEach(function(i){var x=agg[i.b]||(agg[i.b]={t:0,pp:i.pp,a:0});x.t+=i.t;x.a+=i.a;ga+=i.a})});var tl=$('totList'),ks=Object.keys(agg);tl.textContent='';if(!ks.length){tl.textContent='No sale yet.';return}ks.forEach(function(k){var x=agg[k],d=document.createElement('div');d.className='bl';d.textContent=k+'  '+Math.floor(x.t/x.pp)+'.'+(x.t%x.pp)+'  '+x.a.toFixed(2);tl.appendChild(d)});var d2=document.createElement('div');d2.className='bl';d2.style.fontWeight='700';d2.textContent='Total  '+ga.toFixed(2);tl.appendChild(d2)}
+renderHistory();
+function collectItems(){var L=[];[['rows',10],['rowsV',5]].forEach(function(g){Array.prototype.forEach.call($(g[0]).children,function(r){var b=r.querySelector('select').value,n=r.querySelectorAll('input'),t=(Number(n[0].value)||0)*g[1]+(Number(n[1].value)||0);if(b&&t>0)L.push({b:b,t:t,pp:g[1],a:Number(n[2].value)||0})})});return L}
+var VIEWB=null;
+function linesFrom(items){var out=[],tot=0,to=0,tpk=0,gs={};items.forEach(function(i){out.push(pad(i.b,16)+pad(Math.floor(i.t/i.pp)+'.'+(i.t%i.pp),6,1)+pad(Number(i.a).toFixed(2),10,1));tot+=Number(i.a)||0;gs[i.pp]=(gs[i.pp]||0)+i.t});Object.keys(gs).forEach(function(k){to+=Math.floor(gs[k]/k);tpk+=gs[k]%k});LASTTOT=tot;if(out.length){out.unshift('\x01'+pad('SKU',16)+pad('Qty',6,1)+pad('Amount',10,1)+'\x02');out.push('-'.repeat(COLS),'\x01'+pad('Total',16)+pad(to+'.'+tpk,6,1)+pad(tot.toFixed(2),10,1)+'\x02')}return out}
+function itemLines(){var pd=Number($('paidAmt').value)||0,L=VIEWB?linesFrom(VIEWB.items||[]):itemLinesLive();if(L.length&&pd>0)L.push(pad('Paid',22)+pad(pd.toFixed(2),10,1));return L}
+function headLines(){if(!VIEWB)return headLinesLive();var b=VIEWB,p=String(b.date).split(' ');return (b.shop&&b.shop!=='-'?['\x01'+('Shop: '+b.shop).slice(0,COLS)+'\x02']:[]).concat(['Bill No: '+b.no,'Date: '+p[0]+'  Time: '+p.slice(1).join(' '),'-'.repeat(COLS)])}
+function viewBill(no){var b=BILLS.filter(function(x){return String(x.no)===String(no)})[0];if(!b)return;VIEWB=b;$('paidAmt').value=(Number(b.paid!=null?b.paid:(b.st==='paid'?b.amt:0))||0)||'';document.querySelector('.tab[data-t="1"]').click();$('pstatus').textContent='Bill #'+b.no+' dekh rahe hain.'}
+async function printAs(kind){var s=$('pstatus'),box=$('paidAmt'),b=VIEWB,fresh=false;if(!b){renderReceipt();var items=collectItems();if(!items.length){s.textContent='Pehle SKU add karein.';return}var hl=headLinesLive();b={no:billNo(),date:hl[hl.length-2].replace('Date: ','').replace('  Time: ',' '),shop:shopName()||'-',items:items,amt:items.reduce(function(x,i){return x+i.a},0).toFixed(2),st:'pending',paid:0};BILLS.push(b);fresh=true}var tot=Number(b.amt)||0,paid=kind==='paid'?tot:(Number(box.value)||0);b.paid=paid;b.st=(kind==='paid'||(tot>0&&paid>=tot))?'paid':'pending';saveBills();renderHistory();VIEWB=b;box.value=paid>0?paid:'';renderReceipt();if(kind==='save'){if(fresh)bumpBill();s.textContent='Bill save ho gaya ('+(b.st==='paid'?'Paid':'Pending')+').';return}var ok=false;try{ok=await doPrint()}catch(e){ok=false}if(fresh)bumpBill();s.textContent=ok?'Bill save aur print ho gaya.':'Bill save ho gaya, printer connect nahi hua.'}
+$('paidAmt').addEventListener('input',renderReceipt);
+$('saveBtn').onclick=function(){printAs('save')};
+$('paidBtn').onclick=function(){printAs('paid')};
+$('pendBtn').onclick=function(){printAs('pending')};
+var OUTLETS={};try{OUTLETS=JSON.parse(localStorage.getItem('outlets')||'{}')}catch(e){OUTLETS={}}
+function saveOutlets(){try{localStorage.setItem('outlets',JSON.stringify(OUTLETS))}catch(e){}}
+function shopName(){return OUTLETS[($('outletId').value||'').trim()]||''}
+function renderOutlets(){var t=$('outletTable');t.innerHTML='<tr><th>Sr</th><th>ID</th><th>Name</th></tr>';Object.keys(OUTLETS).forEach(function(k,i){var r=t.insertRow();r.insertCell().textContent=i+1;r.insertCell().textContent=k;r.insertCell().textContent=OUTLETS[k]})}
+function showOutlet(){var v=($('outletId').value||'').trim();$('outletName').textContent=v?(OUTLETS[v]||'Not found'):'';renderReceipt()}
+$('outletId').addEventListener('input',showOutlet);
+renderOutlets();
+$('fOutlet').onclick=function(){app.classList.add('out-on');$('title').textContent='Outlet List';$('backBtn').style.display='flex'};
+$('oUpload').onclick=function(){$('oFile').click()};
+$('oAdd').onclick=function(){$('oAddRow').classList.toggle('show')};
+$('oSave').onclick=function(){var i=$('oNewId').value.trim(),n=$('oNewName').value.trim();if(i&&n){OUTLETS[i]=n;saveOutlets();renderOutlets();showOutlet();$('oStatus').textContent='Outlet saved.';$('oNewId').value='';$('oNewName').value=''}};
+$('oFile').onchange=function(){var f=this.files[0];if(!f)return;var inp=this,r=new FileReader();r.onload=function(e){try{var wb=XLSX.read(e.target.result,{type:'array'}),rs=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1}),m={},c=0;var ic=0,nc2=4,hr=-1;for(var k=0;k<Math.min(rs.length,10)&&hr<0;k++){(rs[k]||[]).forEach(function(h,q){if(hr<0&&/outlet[_\s]*id/i.test(String(h))){hr=k;ic=q}})}rs.slice(hr+1).forEach(function(x){var i=String(x[ic]==null?'':x[ic]).trim(),n=String(x[nc2]==null?'':x[nc2]).trim();if(i&&n&&!/^(outlet[_\s]*id|id|sr)$/i.test(i)){m[i]=n;c++}});if(c){OUTLETS=m;saveOutlets();renderOutlets();showOutlet()}$('oStatus').textContent=c+' outlets loaded.'}catch(err){$('oStatus').textContent='File could not be read.'}inp.value=''};r.readAsArrayBuffer(f)};
+</script>
+</body>
+</html>
